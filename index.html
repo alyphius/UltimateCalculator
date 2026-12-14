@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ultimate Calculator Pro</title>
+<meta name="claude:search" content="Ultimate Calculator Pro is a multi-tool calculator with a glassmorphism look. It has a scientific calculator, matrix and equation solver with history and memory, function graphing, programmer bases, statistics, unit converter, loan and compound interest finance, BMI and calorie health tools, and a GPA calculator. Accent colors and light or dark mode can be switched.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#eef0fb;--bg2:#dfe3f7;--card:rgba(255,255,255,.65);--bd:rgba(80,90,160,.18);--tx:#1c2040;--mu:#6a6f95;--key:rgba(255,255,255,.8);--a1:#6366f1;--a2:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0c1e;--bg2:#1a1650;--card:rgba(30,32,60,.6);--bd:rgba(255,255,255,.09);--tx:#eceefe;--mu:#9a9fc8;--key:rgba(255,255,255,.06)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0c1e;--bg2:#1a1650;--card:rgba(30,32,60,.6);--bd:rgba(255,255,255,.09);--tx:#eceefe;--mu:#9a9fc8;--key:rgba(255,255,255,.06)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 10% -10%,var(--bg2),transparent),radial-gradient(700px 500px at 100% 0,color-mix(in srgb,var(--a1) 30%,transparent),transparent),var(--bg);background-attachment:fixed}
+.w{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.logo i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 50%,transparent)}
+.logo span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sw{display:flex;gap:8px;padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(14px)}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.sw button.on{border-color:var(--tx)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(14px);margin-bottom:16px;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:var(--mu);font:600 14px inherit;padding:10px 16px;border-radius:12px;cursor:pointer;transition:.2s}
+nav button:hover{color:var(--tx)}
+nav button.on{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 18px color-mix(in srgb,var(--a1) 45%,transparent)}
+.card{padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.18);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.g{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:800px){.g.s{grid-template-columns:1.6fr 1fr}}
+.disp{padding:16px 18px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid var(--bd);margin-bottom:12px}
+.disp input{width:100%;background:none;border:0;outline:0;color:var(--tx);font:500 28px ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.pv{height:24px;text-align:right;color:var(--mu);font:16px ui-monospace,monospace}
+.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.k,.pill{border:1px solid var(--bd);background:var(--key);color:var(--tx);font:600 16px inherit;border-radius:14px;padding:13px 0;cursor:pointer;transition:transform .1s,box-shadow .2s}
+.k:hover{box-shadow:0 6px 16px rgba(0,0,0,.2);transform:translateY(-1px)}.k:active{transform:scale(.95)}
+.k.o{color:#fff;border:0;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.k.f{font-size:13px;color:var(--mu)}
+.pill{padding:7px 14px;font-size:13px;border-radius:99px}
+.hist{max-height:430px;overflow:auto}
+.hi{padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:6px;border:1px solid transparent}
+.hi:hover{background:var(--key);border-color:var(--bd)}.hi small{color:var(--mu);display:block;overflow:hidden;text-overflow:ellipsis}
+h3{margin:0 0 10px;font-size:14px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.fl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+label{display:grid;gap:5px;font-size:12px;color:var(--mu);font-weight:600}
+input,select,textarea{font:15px inherit;color:var(--tx);background:rgba(0,0,0,.14);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;outline:0;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--a1) 25%,transparent)}
+select option{background:var(--bg2);color:var(--tx)}
+textarea{min-height:70px;resize:vertical;grid-column:1/-1}
+.r{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;background:var(--key);border:1px solid var(--bd);margin-bottom:6px;animation:in .25s}
+.r span{color:var(--mu)}.r b{font-family:ui-monospace,monospace;text-align:right;word-break:break-all;white-space:pre-wrap}
+.err{color:#f87171}
+canvas{width:100%;height:380px;border-radius:16px;background:rgba(0,0,0,.14);border:1px solid var(--bd);display:block;margin-bottom:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+</style></head><body>
+<div class="w">
+<header><div class="logo"><i>∑</i>Ultimate&nbsp;<span>Calculator</span></div>
+<div class="sw" id="sw"></div></header>
+<nav id="nav"></nav>
+<main class="card" id="m"></main>
+</div><div class="toast" id="t"></div>
+<script>
+const $=s=>document.querySelector(s),PI=Math.PI;
+let deg=true,ANS=0,mem=0,hist=[],page='Scientific';
+try{hist=JSON.parse(localStorage.getItem('uc-h')||'[]')}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1200)};
+const fmt=n=>{if(Math.abs(n)<1e-14)return'0';const a=Math.abs(n),s=+n.toPrecision(12);return a>=1e15||a<1e-6?s.toExponential():String(s)};
+/* safe evaluator: tokenizer + recursive descent, no eval */
+const fact=n=>{if(n<0||n%1||n>170)throw Error('Invalid factorial');let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const ang=a=>deg?a*PI/180:a,iang=a=>deg?a*180/PI:a;
+const fn={sin:a=>Math.sin(ang(a)),cos:a=>Math.cos(ang(a)),tan:a=>{if(Math.abs(Math.cos(ang(a)))<1e-12)throw Error('tan undefined');return Math.tan(ang(a))},
+asin:a=>iang(Math.asin(a)),acos:a=>iang(Math.acos(a)),atan:a=>iang(Math.atan(a)),sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,
+ln:Math.log,log:(a,b)=>b?Math.log(a)/Math.log(b):Math.log10(a),log2:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,exp:Math.exp,abs:Math.abs,floor:Math.floor,ceil:Math.ceil,round:Math.round,fact,
+ncr:(n,k)=>fact(n)/(fact(k)*fact(n-k)),npr:(n,k)=>fact(n)/fact(n-k),min:Math.min,max:Math.max,pow:Math.pow};
+function ev(src,vars={}){
+const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/²/g,'^2').replace(/³/g,'^3').toLowerCase();
+const T=s.match(/\d*\.?\d+(?:e[+-]?\d+)?|[a-z]+|\S/g)||[];let i=0;
+const C={pi:PI,e:Math.E,tau:2*PI,phi:(1+Math.sqrt(5))/2,ans:ANS,...vars},pk=()=>T[i],nx=()=>T[i++];
+const sum=()=>{let a=term();while(pk()=='+'||pk()=='-')a=nx()=='+'?a+term():a-term();return a};
+const term=()=>{let a=un();for(;;){const p=pk();if(p=='*'||p=='/'){nx();const b=un();if(p=='/'&&b==0)throw Error('Division by zero');a=p=='*'?a*b:a/b}else if(p&&/^[\d.a-z(]/.test(p))a*=pw();else return a}};
+const un=()=>pk()=='-'?(nx(),-un()):pk()=='+'?(nx(),un()):pw();
+const pw=()=>{const b=post();if(pk()=='^'){nx();return Math.pow(b,un())}return b};
+const post=()=>{let a=pr();while(pk()=='!'||pk()=='%')a=nx()=='!'?fact(a):a/100;return a};
+const pr=()=>{const t=nx();if(t===undefined)throw Error('Incomplete expression');
+if(/^[\d.]/.test(t)){if(isNaN(+t))throw Error('Bad number');return+t}
+if(t=='('){const a=sum();if(nx()!=')')throw Error('Missing )');return a}
+if(/^[a-z]/.test(t)){if(fn[t]){let a=[];if(pk()=='('){nx();if(pk()!=')'){do{a.push(sum())}while(pk()==','&&nx())}if(nx()!=')')throw Error('Missing )')}else a=[un()];return fn[t](...a)}
+if(t in C)return C[t];throw Error('Unknown name: '+t)}
+throw Error('Unexpected '+t)};
+const r=sum();if(i<T.length)throw Error('Unexpected '+T[i]);if(!isFinite(r))throw Error('Math error');return r}
+/* theme */
+const SW=[['#6366f1','#3b82f6'],['#10b981','#06b6d4'],['#f43f5e','#f97316'],['#f59e0b','#ef4444']];
+function setAcc(n){const r=document.documentElement.style;r.setProperty('--a1',SW[n][0]);r.setProperty('--a2',SW[n][1]);save('uc-a',n);[...$('#sw').children].forEach((b,j)=>b.classList.toggle('on',j==n));if(page=='Graphing')plot()}
+SW.forEach((c,n)=>{const b=document.createElement('button');b.style.background=`linear-gradient(135deg,${c[0]},${c[1]})`;b.title='Accent '+(n+1);b.onclick=()=>setAcc(n);$('#sw').append(b)});
+const tb=document.createElement('button');tb.textContent='🌓';tb.style.cssText='background:none;border:0;font-size:16px;width:auto';tb.title='Light / dark';
+tb.onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur=='dark'?'light':'dark';d.dataset.theme=n;save('uc-t',n);if(page=='Graphing')plot()};$('#sw').append(tb);
+try{const t=localStorage.getItem('uc-t');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let acc=0;try{acc=+localStorage.getItem('uc-a')||0}catch(e){}setAcc(acc);
+/* scientific */
+const KEYS=[['sin','sin('],['cos','cos('],['tan','tan('],['AC'],['⌫'],['asin','asin('],['acos','acos('],['atan','atan('],['(','('],[')',')'],['ln','ln('],['log','log('],['√','√('],['xʸ','^'],['n!','!'],['7'],['8'],['9'],['÷','÷','o'],['%','%'],['4'],['5'],['6'],['×','×','o'],['−','−','o'],['1'],['2'],['3'],['+','+','o'],['Ans','ans'],['0'],['.'],['π'],['e'],['=','=','o']];
+const FK=[['x²','^2'],['1/x','1/('],['|x|','abs('],['eˣ','exp('],['nCr','ncr('],['nPr','npr('],['MC'],['MR'],['M+'],['M−']];
+function sci(){
+$('#m').innerHTML=`<div class="g s"><div><div class="disp"><div class="pv" id="pv"></div><input id="in" placeholder="0" autocomplete="off" spellcheck="false" inputmode="none"></div>
+<div class="bar"><button class="pill" id="dg">${deg?'DEG':'RAD'}</button><button class="pill" id="cp">Copy</button><span id="mi" style="color:var(--a1);font-weight:700"></span></div>
+<div class="pad">${FK.map(k=>`<button class="k f" data-k="${k[1]||k[0]}">${k[0]}</button>`).join('')}${KEYS.map(k=>`<button class="k ${k[2]||''}" data-k="${k[1]||k[0]}">${k[0]}</button>`).join('')}</div></div>
+<div><div class="bar" style="justify-content:space-between"><h3 style="margin:0">History</h3><button class="pill" id="ch">Clear</button></div><div class="hist" id="hl"></div></div></div>`;
+const inp=$('#in'),pv=()=>{try{$('#pv').textContent=inp.value.trim()?'= '+fmt(ev(inp.value)):''}catch(e){$('#pv').textContent=''}};
+const mi=()=>$('#mi').textContent=mem?'M = '+fmt(mem):'';
+const eq=()=>{if(!inp.value.trim())return;try{const e=inp.value,r=ev(e);ANS=r;hist.unshift([e,fmt(r)]);hist=hist.slice(0,50);save('uc-h',JSON.stringify(hist));inp.value=fmt(r);$('#pv').textContent='';rh()}catch(x){$('#pv').innerHTML='<span class=err>⚠ '+x.message+'</span>'}};
+const rh=()=>{$('#hl').innerHTML=hist.length?'':'<small style="color:var(--mu)">No calculations yet</small>';hist.forEach(h=>{const d=document.createElement('div');d.className='hi';d.innerHTML='<small></small><b></b>';d.children[0].textContent=h[0];d.children[1].textContent='= '+h[1];d.onclick=()=>{inp.value+=h[1];inp.focus();pv()};$('#hl').append(d)})};
+$('.pad').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const v=inp.value;
+if(k=='AC')inp.value='';else if(k=='⌫')inp.value=v.slice(0,-1);else if(k=='=')return eq();
+else if(k=='MC')mem=0;else if(k=='MR')inp.value+=fmt(mem);
+else if(k=='M+'||k=='M−'){try{const x=ev(v||'0');mem+=k=='M+'?x:-x;toast('Memory updated')}catch(x){}}else inp.value+=k;mi();pv()};
+inp.oninput=pv;inp.onkeydown=e=>{if(e.key=='Enter')eq();if(e.key=='Escape'){inp.value='';pv()}};
+$('#dg').onclick=e=>{deg=!deg;e.target.textContent=deg?'DEG':'RAD';pv()};
+$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(inp.value).then(()=>toast('Copied'),()=>{})};
+$('#ch').onclick=()=>{hist=[];save('uc-h','[]');rh()};rh();mi();inp.focus()}
+/* generic tool pages */
+const R=(l,v)=>`<div class="r"><span>${l}</span><b>${v}</b></div>`,M=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+const nums=s=>s.split(/[\s,;]+/).filter(Boolean).map(Number);
+const q=(a,p)=>{const i=(a.length-1)*p,f=Math.floor(i);return a[f]+(a[Math.ceil(i)]-a[f])*(i-f)};
+const U={Length:{m:1,km:1e3,cm:.01,mm:.001,mi:1609.344,yd:.9144,ft:.3048,in:.0254},Mass:{kg:1,g:.001,lb:.45359237,oz:.0283495,tonne:1e3},Area:{'m²':1,'km²':1e6,ha:1e4,acre:4046.86,'ft²':.092903},Volume:{L:1,mL:.001,gal:3.78541,cup:.236588,'m³':1e3},Speed:{'m/s':1,'km/h':1/3.6,mph:.44704,knot:.514444},Time:{s:1,min:60,h:3600,day:86400,week:604800},Data:{B:1,KB:1e3,MB:1e6,GB:1e9,KiB:1024,MiB:2**20,GiB:2**30},Energy:{J:1,kJ:1e3,cal:4.184,kcal:4184,kWh:3.6e6},Pressure:{Pa:1,kPa:1e3,bar:1e5,psi:6894.76,atm:101325},Temperature:{'°C':1,'°F':1,K:1}};
+const toC=(v,u)=>u=='°F'?(v-32)*5/9:u=='K'?v-273.15:v,fromC=(c,u)=>u=='°F'?c*9/5+32:u=='K'?c+273.15:c;
+const GR={'A+':4,A:4,'A-':3.75,'B+':3.5,B:3,'B-':2.75,'C+':2.5,C:2,'C-':1.75,D:1,F:0};
+const MP=s=>{const m=s.trim().split('\n').filter(l=>l.trim()).map(l=>l.trim().split(/[\s,;]+/).map(t=>ev(t)));if(!m.length||m.some(r=>r.length!=m[0].length))throw Error('Rows must have equal length');return m};
+const mul=(A,B)=>{if(A[0].length!=B.length)throw Error('Shape mismatch: A is '+A.length+'×'+A[0].length+', B is '+B.length+'×'+B[0].length);return A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)))};
+const MS=A=>A.map(r=>r.map(x=>fmt(x).padStart(8)).join(' ')).join('\n');
+const det=A=>{const n=A.length;if(A.some(r=>r.length!=n))throw Error('Matrix must be square');const m=A.map(r=>[...r]);let d=1;for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(m[k][i])>Math.abs(m[p][i]))p=k;if(Math.abs(m[p][i])<1e-12)return 0;if(p!=i){[m[p],m[i]]=[m[i],m[p]];d=-d}d*=m[i][i];for(let k=i+1;k<n;k++){const f=m[k][i]/m[i][i];for(let j=i;j<n;j++)m[k][j]-=f*m[i][j]}}return d};
+const rref=A=>{const m=A.map(r=>[...r]),R=m.length,C=m[0].length;let r=0;for(let c=0;c<C&&r<R;c++){let p=r;for(let k=r+1;k<R;k++)if(Math.abs(m[k][c])>Math.abs(m[p][c]))p=k;if(Math.abs(m[p][c])<1e-10)continue;[m[p],m[r]]=[m[r],m[p]];const d=m[r][c];m[r]=m[r].map(x=>x/d);for(let k=0;k<R;k++)if(k!=r){const f=m[k][c];m[k]=m[k].map((x,j)=>x-f*m[r][j])}r++}return[m,r]};
+const charpoly=A=>{const n=A.length;let M=A.map(r=>r.map(()=>0)),c=[1];for(let k=1;k<=n;k++){M=mul(A,M).map((r,i)=>r.map((x,j)=>x+(i==j?c[k-1]:0)));c.push(-mul(A,M).reduce((s,r,i)=>s+r[i],0)/k)}return c};
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cdv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const roots=p=>{p=[...p];while(p.length>1&&Math.abs(p[0])<1e-14)p.shift();const n=p.length-1;if(n<1)throw Error('Need a polynomial of degree 1 or more');p=p.map(x=>x/p[0]);const rad=1+Math.max(...p.slice(1).map(Math.abs));let z=p.slice(1).map((_,k)=>[rad*Math.cos(2*PI*k/n+.4),rad*Math.sin(2*PI*k/n+.4)]);
+for(let it=0;it<800;it++)z=z.map((zi,i)=>{let v=[1,0];p.slice(1).forEach(c=>{v=cm(v,zi);v[0]+=c});let d=[1,0];z.forEach((zj,j)=>{if(j!=i)d=cm(d,[zi[0]-zj[0],zi[1]-zj[1]])});const s=cdv(v,d);return[zi[0]-s[0],zi[1]-s[1]]});return z};
+const fc=([a,b])=>{const s=Math.max(1,Math.abs(a),Math.abs(b));if(Math.abs(b)<1e-6*s)return fmt(a);if(Math.abs(a)<1e-6*s)a=0;return fmt(a)+(b<0?' − ':' + ')+fmt(Math.abs(b))+'i'};
+const TOOLS={
+Matrix:{f:[['A','Matrix A (one row per line, numbers separated by spaces)','1 2\n3 4','t'],['B','Matrix B (for A + B, A − B, A × B)','0 1\n1 0','t'],['o','Operation','A × B',['A + B','A − B','A × B','det A','inverse A','transpose A','rank A','trace A','RREF A','Aⁿ (power)','eigenvalues A']],['n','Power n (for Aⁿ)','2']],run:v=>{const A=MP(v.A),o=v.o,sq=()=>{if(A.length!=A[0].length)throw Error('A must be square')};
+switch(o){
+case 'A + B':case 'A − B':{const B=MP(v.B);if(A.length!=B.length||A[0].length!=B[0].length)throw Error('A and B must be the same size');return[['Result',MS(A.map((r,i)=>r.map((x,j)=>o=='A + B'?x+B[i][j]:x-B[i][j])))]]}
+case 'A × B':return[['Result',MS(mul(A,MP(v.B)))]];
+case 'det A':sq();return[['Determinant',fmt(det(A))]];
+case 'inverse A':{sq();if(Math.abs(det(A))<1e-12)throw Error('Matrix is singular (no inverse)');const n=A.length,[R]=rref(A.map((r,i)=>[...r,...r.map((_,j)=>+(i==j))]));return[['Inverse',MS(R.map(r=>r.slice(n)))]]}
+case 'transpose A':return[['Transpose',MS(A[0].map((_,j)=>A.map(r=>r[j])))]];
+case 'rank A':return[['Rank',rref(A)[1]]];
+case 'trace A':sq();return[['Trace',fmt(A.reduce((s,r,i)=>s+r[i],0))]];
+case 'RREF A':return[['RREF',MS(rref(A)[0])]];
+case 'eigenvalues A':sq();return roots(charpoly(A)).map((z,i)=>['λ'+(i+1),fc(z)]);
+default:{sq();const k=+v.n;if(!(k>=0&&k%1==0&&k<=64))throw Error('Power must be an integer from 0 to 64');let R=A.map((r,i)=>r.map((_,j)=>+(i==j)));for(let i=0;i<k;i++)R=mul(R,A);return[['A^'+k,MS(R)]]}}}},
+Equations:{f:[['m','Mode','Linear system',['Linear system','Polynomial roots']],['d','Equations, one per line (or coefficients, highest power first)','2x + 3y = 8\nx - y = 1','t']],run:v=>{
+if(v.m=='Polynomial roots'){const p=nums(v.d);if(p.length<2||p.some(isNaN))throw Error('Enter coefficients, e.g. 1 -3 2');const o=roots(p).map((z,i)=>['Root '+(i+1),fc(z)]);if(p.length==3){const D=p[1]**2-4*p[0]*p[2];o.unshift(['Discriminant',fmt(D)+(D>0?'  (two real roots)':D==0?'  (double root)':'  (complex roots)')])}return o}
+const L=v.d.split('\n').filter(l=>l.trim());if(!L.length||L.some(l=>l.split('=').length!=2))throw Error('Each line needs exactly one = sign');const vs=[...new Set(v.d.toLowerCase().replace(/=/g,'').match(/[a-z]/g)||[])];if(!vs.length)throw Error('No variables found');
+const z=Object.fromEntries(vs.map(k=>[k,0])),g=(l,o)=>{const[a,b]=l.split('=');return ev(a,o)-ev(b,o)};
+const M=L.map(l=>{const c=g(l,z);return[...vs.map(k=>g(l,{...z,[k]:1})-c),-c]});
+const[R,rk]=rref(M),n=vs.length;if(R.some(r=>r.slice(0,n).every(x=>Math.abs(x)<1e-9)&&Math.abs(r[n])>1e-9))return[['Result','No solution (inconsistent)']];
+if(rk<n)return[['Result','Infinitely many solutions ('+(n-rk)+' free variable'+(n-rk>1?'s':'')+')']];return vs.map((k,i)=>[k,fmt(R[i][n])])}},
+Statistics:{f:[['d','Data (comma, space or newline separated)','4, 8, 15, 16, 23, 42','t'],['y','Y values (optional, for regression)','']],run:v=>{const a=nums(v.d).sort((x,y)=>x-y);if(!a.length||a.some(isNaN))throw Error('Enter numbers only');const n=a.length,s=a.reduce((x,y)=>x+y,0),m=s/n,ss=a.reduce((x,y)=>x+(y-m)**2,0),c={};a.forEach(x=>c[x]=(c[x]||0)+1);const mx=Math.max(...Object.values(c)),mode=Object.keys(c).filter(k=>c[k]==mx);
+let o=[['Count',n],['Sum',fmt(s)],['Mean',fmt(m)],['Median',fmt(q(a,.5))],['Mode',mx>1?mode.join(', '):'none'],['Min / Max',a[0]+' / '+a[n-1]],['Q1 / Q3',fmt(q(a,.25))+' / '+fmt(q(a,.75))],['Std dev (sample)',n>1?fmt(Math.sqrt(ss/(n-1))):'—'],['Std dev (population)',fmt(Math.sqrt(ss/n))],['Variance (pop.)',fmt(ss/n)]];
+if(v.y.trim()){const x=nums(v.d),y=nums(v.y);if(x.length!=y.length)throw Error('X and Y need the same count');const mx=x.reduce((p,c)=>p+c)/n,my=y.reduce((p,c)=>p+c)/n;let sxy=0,sxx=0,syy=0;x.forEach((p,i)=>{sxy+=(p-mx)*(y[i]-my);sxx+=(p-mx)**2;syy+=(y[i]-my)**2});if(!sxx)throw Error('X values are all equal');const b=sxy/sxx,r=sxy/Math.sqrt(sxx*syy);o.push(['Regression','y = '+fmt(b)+'x + '+fmt(my-b*mx)],['Correlation r',fmt(r)],['R²',fmt(r*r)])}return o}},
+Converter:{f:[['c','Category','Length',()=>Object.keys(U)],['v','Value','1'],['a','From',null,v=>Object.keys(U[v.c])],['b','To',null,v=>Object.keys(U[v.c])]],run:v=>{const x=+v.v;if(isNaN(x))throw Error('Enter a number');const u=U[v.c];if(v.c=='Temperature'){const c=toC(x,v.a);if(c<-273.15)throw Error('Below absolute zero');return Object.keys(u).map(k=>[k+(k==v.b?'  ◀':''),fmt(fromC(c,k))])}return Object.keys(u).map(k=>[k+(k==v.b?'  ◀':''),fmt(x*u[v.a]/u[k])])}},
+Finance:{f:[['m','Calculator','Loan',['Loan','Compound interest']],['p','Amount / principal','250000'],['r','Annual rate %','6.5'],['y','Years','20'],['x','Extra / monthly contribution','0']],run:v=>{const P=+v.p,r=+v.r/1200,n=+v.y*12,x=+v.x||0;if(!(P>=0&&n>0&&r>=0))throw Error('Check your inputs');
+if(v.m=='Loan'){const pay=r?P*r/(1-(1+r)**-n):P/n;let b=P,k=0,t=0;while(b>.005&&k<n+1){const i=b*r;t+=i;b=b-(pay+x-i);k++}const base=pay*n-P;return[['Monthly payment',M(pay)],['Total paid',M(pay*n)],['Total interest',M(base)],['Payoff time',Math.floor(k/12)+' y '+k%12+' m'],['Interest saved',M(base-t)]]}
+let b=P;for(let i=0;i<n;i++)b=b*(1+r)+x;const c=P+x*n;return[['Final balance',M(b)],['Total contributed',M(c)],['Interest earned',M(b-c)],['Effective annual rate',((1+r)**12*100-100).toFixed(3)+' %']]}},
+Health:{f:[['m','Tool','BMI',['BMI','BMR & calories']],['w','Weight (kg)','70'],['h','Height (cm)','175'],['a','Age','30'],['s','Sex','Male',['Male','Female']],['l','Activity','Moderate',['Sedentary','Light','Moderate','Active']]],run:v=>{const w=+v.w,h=+v.h/100;if(!(w>0&&h>0))throw Error('Check your inputs');
+if(v.m=='BMI'){const b=w/h/h;return[['BMI',b.toFixed(1)],['Category',b<18.5?'Underweight':b<25?'Healthy':b<30?'Overweight':'Obese'],['Healthy weight',(18.5*h*h).toFixed(1)+' – '+(24.9*h*h).toFixed(1)+' kg']]}
+const bmr=10*w+6.25*h*100-5*+v.a+(v.s=='Male'?5:-161),t=bmr*{Sedentary:1.2,Light:1.375,Moderate:1.55,Active:1.725}[v.l];return[['BMR',Math.round(bmr)+' kcal'],['Maintenance (TDEE)',Math.round(t)+' kcal'],['Lose weight (−500)',Math.round(t-500)+' kcal'],['Gain weight (+500)',Math.round(t+500)+' kcal'],['Note','Estimates only, not medical advice']]}},
+GPA:{f:[['d','Courses, one per line: credits grade (e.g. 3 A-)','3 A\n4 B+\n3 A-\n2 C','t'],['pg','Previous CGPA (optional)',''],['pc','Previous credits','']],run:v=>{let c=0,g=0;v.d.split('\n').filter(l=>l.trim()).forEach(l=>{const[h,gr]=l.trim().split(/\s+/),p=GR[(gr||'').toUpperCase().replace('−','-')];if(!(+h>0)||p===undefined)throw Error('Bad line: '+l);c+=+h;g+=+h*p});if(!c)throw Error('Add a course');const o=[['Semester GPA',(g/c).toFixed(2)],['Credits',c],['Grade points',g.toFixed(2)]];if(+v.pg&&+v.pc)o.push(['New CGPA',((g+v.pg*v.pc)/(c+ +v.pc)).toFixed(2)]);return o}},
+Programmer:{f:[['b','Input base','DEC',['DEC','HEX','BIN','OCT']],['w','Word size','32',['8','16','32','64']],['a','A','255'],['o','Operation','A + B',['A + B','A − B','A × B','A ÷ B','A MOD B','A AND B','A OR B','A XOR B','NOT A','A << B','A >> B']],['c','B','3']],run:v=>{const bs={DEC:10,HEX:16,BIN:2,OCT:8}[v.b],P=s=>{s=s.trim();const ng=s[0]=='-';if(ng)s=s.slice(1);if(!s||![...s.toLowerCase()].every(ch=>parseInt(ch,bs)>=0))throw Error('Invalid digits for '+v.b);let r=0n;for(const ch of s)r=r*BigInt(bs)+BigInt(parseInt(ch,36));return ng?-r:r},W=BigInt(v.w),mk=(1n<<W)-1n,a=P(v.a),b=v.o.includes('B')?P(v.c):0n,z=v.o;
+let r=z=='A + B'?a+b:z=='A − B'?a-b:z=='A × B'?a*b:z=='A ÷ B'||z=='A MOD B'?(b==0n?(()=>{throw Error('Division by zero')})():z=='A ÷ B'?a/b:a%b):z=='A AND B'?a&b:z=='A OR B'?a|b:z=='A XOR B'?a^b:z=='NOT A'?~a:z=='A << B'?a<<b:a>>b;r&=mk;const sg=r>>(W-1n)?r-(1n<<W):r,bin=r.toString(2).padStart(+v.w,'0').replace(/(.{4})(?=.)/g,'$1 ');return[['HEX','0x'+r.toString(16).toUpperCase()],['DEC (unsigned)',r.toString()],['DEC (signed)',sg.toString()],['OCT',r.toString(8)],['BIN',bin]]}}};
+function tool(name){const t=TOOLS[name],v=t.v||(t.v=Object.fromEntries(t.f.map(f=>[f[0],f[2]])));
+const build=()=>{$('#m').innerHTML=`<div class="fl">${t.f.map(f=>{const o=f[3]=='t'?null:typeof f[3]=='function'?f[3](v):f[3];if(o&&(v[f[0]]==null||!o.includes(v[f[0]])))v[f[0]]=o[0];return f[3]&&f[3]!='t'?`<label>${f[1]}<select data-k="${f[0]}">${o.map(x=>`<option${x==v[f[0]]?' selected':''}>${x}</option>`).join('')}</select></label>`:f[3]=='t'?`<label style="grid-column:1/-1">${f[1]}<textarea data-k="${f[0]}"></textarea></label>`:`<label>${f[1]}<input data-k="${f[0]}" value="${v[f[0]]}"></label>`}).join('')}</div><div id="o"></div>`;
+$('#m').querySelectorAll('textarea').forEach(e=>e.value=v[e.dataset.k]);upd()};
+const upd=()=>{try{$('#o').innerHTML=t.run(v).map(x=>R(x[0],x[1])).join('')}catch(e){$('#o').innerHTML='<div class="r err">⚠ '+e.message+'</div>'}};
+$('#m').oninput=e=>{if(e.target.dataset.k){v[e.target.dataset.k]=e.target.value;upd()}};$('#m').onchange=e=>{if(e.target.tagName=='SELECT'){v[e.target.dataset.k]=e.target.value;build()}};build()}
+/* graphing */
+const GC=['#6366f1','#10b981','#f43f5e'],GF=['sin(x)','x^2/10','tan(x)'];
+function graph(){$('#m').innerHTML=`<canvas id="cv"></canvas><div class="fl">${GF.map((f,i)=>`<label style="color:${GC[i]}">f${i+1}(x)<input class="gf" value="${f}"></label>`).join('')}</div><div class="fl">${[['x min',-10],['x max',10],['y min',-6],['y max',6]].map(a=>`<label>${a[0]}<input class="gr" value="${a[1]}"></label>`).join('')}<button class="pill" id="gd">${deg?'DEG':'RAD'}</button></div><div id="ge" class="err"></div>`;
+$('#m').oninput=plot;$('#gd').onclick=e=>{deg=!deg;e.target.textContent=deg?'DEG':'RAD';plot()};plot()}
+function plot(){const cv=$('#cv');if(!cv)return;const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);
+const [x0,x1,y0,y1]=[...document.querySelectorAll('.gr')].map(e=>+e.value),st=getComputedStyle(document.documentElement),tx=st.getPropertyValue('--mu');
+if(!(x1>x0&&y1>y0)){$('#ge').textContent='⚠ Range max must exceed min';return}$('#ge').textContent='';
+const X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;c.strokeStyle='rgba(128,134,180,.2)';c.fillStyle=tx;c.font='11px system-ui';c.lineWidth=1;
+const sx=Math.pow(10,Math.floor(Math.log10((x1-x0)/6))),sy=Math.pow(10,Math.floor(Math.log10((y1-y0)/6)));
+for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx){c.beginPath();c.moveTo(X(x),0);c.lineTo(X(x),H);c.stroke();c.fillText(+x.toFixed(6),X(x)+2,H-4)}
+for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy){c.beginPath();c.moveTo(0,Y(y));c.lineTo(W,Y(y));c.stroke();c.fillText(+y.toFixed(6),4,Y(y)-2)}
+c.strokeStyle=tx;c.beginPath();c.moveTo(X(0),0);c.lineTo(X(0),H);c.moveTo(0,Y(0));c.lineTo(W,Y(0));c.stroke();
+let er='';[...document.querySelectorAll('.gf')].forEach((e,i)=>{if(!e.value.trim())return;c.strokeStyle=i?GC[i]:st.getPropertyValue('--a1').trim()||GC[0];c.lineWidth=2.4;c.beginPath();let p=null;
+for(let k=0;k<=W;k+=1){const x=x0+k/W*(x1-x0);let y;try{y=ev(e.value,{x})}catch(z){if(k==0)er='⚠ f'+(i+1)+': '+z.message;p=null;continue}
+if(p!==null&&Math.abs(y-p)<(y1-y0)*1.5)c.lineTo(X(x),Y(y));else c.moveTo(X(x),Y(y));p=y}c.stroke()});$('#ge').textContent=er}
+addEventListener('resize',()=>plot());
+/* nav */
+const TABS=['Scientific','Graphing','Matrix','Equations','Programmer','Statistics','Converter','Finance','Health','GPA'];
+function go(n){page=n;[...$('#nav').children].forEach(b=>b.classList.toggle('on',b.textContent==n));$('#m').oninput=null;$('#m').onchange=null;$('#m').style.animation='none';void $('#m').offsetWidth;$('#m').style.animation='';n=='Scientific'?sci():n=='Graphing'?graph():tool(n)}
+TABS.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(n);$('#nav').append(b)});go('Scientific');
+</script></body></html>
