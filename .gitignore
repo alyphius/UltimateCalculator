@@ -1,9 +1,77 @@
+# ==========================================
+# UltimateCalculator - Git Ignore
+# ==========================================
+
+# ---------- Python Desktop Application ----------
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Python virtual environments
 venv/
 .venv/
+env/
+ENV/
+
+# Python testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Python packaging/build outputs
 build/
 dist/
-*.spec
+*.egg-info/
+
+# ---------- Android Application ----------
+.gradle/
+**/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Android Studio
 .idea/
+*.iml
+captures/
+.navigation/
+
+# Generated Android packages
+*.apk
+*.aab
+*.dex
+*.class
+
+# ---------- Signing Credentials ----------
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# ---------- Secrets and Environment ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Temporary Files ----------
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ---------- Operating System ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------- Editor ----------
 .vscode/
