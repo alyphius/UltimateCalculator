@@ -1,5 +1,5 @@
 import customtkinter as ctk
-
+from tkinter import messagebox
 from ui import theme
 
 from ui.converter_page import ConverterPage
@@ -49,6 +49,36 @@ class App(ctk.CTk):
                               command=lambda n=name: self.show(n))
             b.pack(fill="x", padx=10, pady=2)
             self.buttons[name] = b
+
+
+        # Developer branding
+        ctk.CTkLabel(
+            side,
+            text="Made by\nWorkineh Dabsie",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=theme.accent(),
+            justify="center"
+        ).pack(side="bottom", pady=(0, 8))
+
+        ctk.CTkButton(
+            side,
+            text="About Developer",
+            height=30,
+            corner_radius=10,
+            fg_color="transparent",
+            border_width=1,
+            border_color=theme.accent(),
+            text_color=("gray10", "gray90"),
+            command=lambda: messagebox.showinfo(
+                "About UltimateCalculator",
+                "UltimateCalculator\n\n"
+                "A multifunction calculator.\n\n"
+                "Designed & Developed by\n"
+                "Workineh Dabsie\n\n"
+                "Powerful. Smart. Offline."
+            )
+        ).pack(side="bottom", padx=18, pady=(0, 8))
+
 
         ctk.CTkLabel(side, text="Appearance", anchor="w").pack(side="bottom", anchor="w", padx=18, pady=(0, 14))
         menu = ctk.CTkOptionMenu(side, values=["Dark", "Light", "System"], command=self.set_appearance, width=160,

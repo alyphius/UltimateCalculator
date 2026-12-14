@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Blue-purple background -->
+    <path
+        android:fillColor="#172B85"
+        android:pathData="M0,0 H108 V108 H0 Z" />
+
+    <!-- Calculator body -->
+    <path
+        android:fillColor="#F4F7FF"
+        android:pathData="M25,12 H83 Q91,12 91,20 V88 Q91,96 83,96 H25 Q17,96 17,88 V20 Q17,12 25,12 Z" />
+
+    <!-- Display -->
+    <path
+        android:fillColor="#101D46"
+        android:pathData="M25,20 H83 V39 H25 Z" />
+
+    <!-- Display digits -->
+    <path
+        android:fillColor="#55E7FF"
+        android:pathData="M33,25 H36 V34 H33 Z M39,25 H45 V28 H39 Z M39,31 H45 V34 H39 Z M48,25 H54 V28 H48 Z M48,31 H54 V34 H48 Z M57,25 H60 V34 H57 Z M63,25 H69 V28 H63 Z M63,31 H69 V34 H63 Z" />
+
+    <!-- Number buttons -->
+    <path
+        android:fillColor="#233C7D"
+        android:pathData="M25,45 H37 V56 H25 Z M40,45 H52 V56 H40 Z M55,45 H67 V56 H55 Z M25,60 H37 V71 H25 Z M40,60 H52 V71 H40 Z M55,60 H67 V71 H55 Z M25,75 H37 V86 H25 Z M40,75 H52 V86 H40 Z M55,75 H67 V86 H55 Z" />
+
+    <!-- Operator buttons -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M71,45 H83 V56 H71 Z M71,60 H83 V71 H71 Z M71,75 H83 V86 H71 Z" />
+
+    <!-- Number button highlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,49 H33 V52 H29 Z M44,49 H48 V52 H44 Z M59,49 H63 V52 H59 Z M29,64 H33 V67 H29 Z M44,64 H48 V67 H44 Z M59,64 H63 V67 H59 Z M29,79 H33 V82 H29 Z M44,79 H48 V82 H44 Z M59,79 H63 V82 H59 Z" />
+
+    <!-- Plus, minus and equals symbols -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M76,49 H78 V52 H76 Z M75,50 H79 V51 H75 Z M74,65 H80 V67 H74 Z M74,79 H80 V81 H74 Z" />
+
+</vector>

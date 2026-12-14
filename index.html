@@ -190,4 +190,93 @@ addEventListener('resize',()=>plot());
 const TABS=['Scientific','Graphing','Matrix','Equations','Programmer','Statistics','Converter','Finance','Health','GPA'];
 function go(n){page=n;[...$('#nav').children].forEach(b=>b.classList.toggle('on',b.textContent==n));$('#m').oninput=null;$('#m').onchange=null;$('#m').style.animation='none';void $('#m').offsetWidth;$('#m').style.animation='';n=='Scientific'?sci():n=='Graphing'?graph():tool(n)}
 TABS.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(n);$('#nav').append(b)});go('Scientific');
-</script></body></html>
+
+</script>
+
+<!-- Developer credit footer -->
+<footer style="
+    text-align:center;
+    padding:22px 12px;
+    margin-top:28px;
+    border-top:1px solid var(--bd, rgba(128,128,128,.25));
+    color:var(--mu, #888);
+    font-family:system-ui,sans-serif;
+    font-size:13px;
+">
+    <div style="font-weight:700;color:var(--tx,inherit)">
+        UltimateCalculator
+    </div>
+    <div style="margin-top:5px">
+        Designed &amp; Developed by
+        <strong style="color:var(--a1,#6366f1)">
+            Workineh Dabsie
+        </strong>
+    </div>
+    <button onclick="document.getElementById('developerAbout').style.display='flex'"
+        style="
+        margin-top:10px;
+        padding:7px 18px;
+        border:1px solid var(--a1,#6366f1);
+        border-radius:20px;
+        background:transparent;
+        color:var(--a1,#6366f1);
+        cursor:pointer;
+        ">
+        About Developer
+    </button>
+</footer>
+
+<!-- About Developer dialog -->
+<div id="developerAbout" role="dialog" aria-modal="true"
+    aria-labelledby="developerTitle"
+    onclick="if(event.target===this)this.style.display='none'"
+    style="
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,0,0,.72);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    ">
+    <div style="
+        background:var(--card,#20243b);
+        color:var(--tx,#fff);
+        padding:28px;
+        border-radius:20px;
+        width:100%;
+        max-width:360px;
+        text-align:center;
+        box-shadow:0 15px 50px rgba(0,0,0,.3);
+        ">
+        <div style="font-size:42px">🧮</div>
+        <h2 id="developerTitle">UltimateCalculator</h2>
+        <p style="color:var(--mu,#999)">A multifunction calculator</p>
+        <div style="margin:20px 0">
+            <div style="font-size:12px;color:var(--mu,#999)">
+                DESIGNED &amp; DEVELOPED BY
+            </div>
+            <h3 style="color:var(--a1,#818cf8)">
+                Workineh Dabsie
+            </h3>
+        </div>
+        <p style="font-size:12px;color:var(--mu,#999)">
+            Powerful. Smart. Offline.
+        </p>
+        <button onclick="document.getElementById('developerAbout').style.display='none'"
+            style="
+            padding:10px 25px;
+            border:0;
+            border-radius:12px;
+            background:var(--a1,#6366f1);
+            color:white;
+            cursor:pointer;
+            ">
+            Close
+        </button>
+    </div>
+</div>
+
+</body>
+</html>
